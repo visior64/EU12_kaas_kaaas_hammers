@@ -19,6 +19,14 @@
   #cards{flex:1 1 auto;min-height:0;margin-top:2em;overflow-y:auto;overscroll-behavior:contain}
   .f{display:flex;flex-direction:column;gap:4px;flex:1 1 200px;min-width:160px}
   .f label{font-size:12px;color:#bcd3ee}
+  .f input{width:100%;padding:9px 10px;font-size:15px;color:var(--txt);background:var(--panel);border:1px solid var(--line);border-radius:8px}
+  .f input:focus{outline:2px solid #38bdf8;outline-offset:1px}
+  .ac{position:relative}
+  #sug{position:absolute;top:100%;left:0;right:0;z-index:20;margin:4px 0 0;padding:4px;list-style:none;background:var(--panel);border:1px solid #2f5a8f;border-radius:8px;max-height:260px;overflow-y:auto;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+  #sug[hidden]{display:none}
+  #sug li{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:6px;cursor:pointer}
+  #sug li small{color:var(--mut)}
+  #sug li.on,#sug li:hover{background:#26324a}
   .f select{width:100%;padding:9px 10px;font-size:15px;color:var(--txt);background:var(--panel);border:1px solid var(--line);border-radius:8px}
   .f select:focus{outline:2px solid #38bdf8;outline-offset:1px}
   #reset{padding:9px 14px;font-size:14px;color:var(--txt);background:var(--panel);border:1px solid var(--line);border-radius:8px;cursor:pointer}
@@ -51,8 +59,9 @@
   <h1>Kaas - Kaaas hammers</h1>
 </header>
 <div class="filters">
-    <div class="f"><label for="f-name">Player</label>
-      <select id="f-name"><option value="">All players</option><option value="Aesir">Aesir</option><option value="BlueBlack Jack">BlueBlack Jack</option><option value="BootyBandit">BootyBandit</option><option value="BullyOfTheSeas">BullyOfTheSeas</option><option value="Calico Jack">Calico Jack</option><option value="CannonFodder">CannonFodder</option><option value="Cap N Lux">Cap N Lux</option><option value="Captain Crypto">Captain Crypto</option><option value="Cpt Segend Luck">Cpt Segend Luck</option><option value="Cpt. Man-o-War">Cpt. Man-o-War</option><option value="Cpt.Edward Low">Cpt.Edward Low</option><option value="Edward Teach">Edward Teach</option><option value="Flying Dutchman">Flying Dutchman</option><option value="Gol D. Roger">Gol D. Roger</option><option value="Huang Bamei">Huang Bamei</option><option value="Jack Sparrow">Jack Sparrow</option><option value="JTDeadEye">JTDeadEye</option><option value="Maccus">Maccus</option><option value="Neel">Neel</option><option value="Pintel&amp;Ragetti">Pintel&amp;Ragetti</option><option value="Ridiculous">Ridiculous</option><option value="RUM &amp; RUIN">RUM &amp; RUIN</option><option value="RumRumRum">RumRumRum</option><option value="Sir Bonnet">Sir Bonnet</option><option value="Turtle Bay">Turtle Bay</option><option value="WORST DEFF ARRR">WORST DEFF ARRR</option></select></div>
+    <div class="f ac"><label for="f-name">Player</label>
+      <input id="f-name" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a player name…" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list">
+      <ul id="sug" role="listbox" hidden></ul></div>
     <div class="f"><label for="f-date">Report date</label>
       <select id="f-date"><option value="">All dates</option><option value="13.12.2026">13.12.2026</option><option value="11.12.2026">11.12.2026</option><option value="07.12.2026">07.12.2026</option><option value="05.12.2026">05.12.2026</option><option value="02.12.2026">02.12.2026</option><option value="30.11.2026">30.11.2026</option><option value="25.11.2026">25.11.2026</option><option value="23.11.2026">23.11.2026</option><option value="22.11.2026">22.11.2026</option><option value="21.11.2026">21.11.2026</option><option value="13.11.2026">13.11.2026</option><option value="09.11.2026">09.11.2026</option></select></div>
     <button id="reset" type="button">Reset</button>
@@ -60,8 +69,8 @@
 </div>
 <div id="cards">
 <div class="info">
-  
-  <p>Village names link to their in-game map position. The badge is the surviving army (troops sent &minus; killed + hospital regeneration, </p>
+  <p>Legends eu 12 (ts12) · Battle reports of the Kaas and Kaaas alliances (attacks &ge; 3k troops, most recent per attacker &amp; village; defenses), cropped to the player box.</p>
+  <p>Village names link to their in-game map position. The badge is the surviving army (troops sent &minus; killed + hospital regeneration, combat units only — scouts, rams, catapults, chiefs and settlers excluded): &#9876; attacker, &#128737; defender.</p>
 </div>
 <div class="wrap">
   <div class="grid">
@@ -227,21 +236,59 @@
 </div>
 <script>
 (function(){
-  var nameSel=document.getElementById('f-name'), dateSel=document.getElementById('f-date');
+  var NAMES=[{"name": "Aesir", "count": 1}, {"name": "BlueBlack Jack", "count": 1}, {"name": "BootyBandit", "count": 1}, {"name": "BullyOfTheSeas", "count": 2}, {"name": "Calico Jack", "count": 1}, {"name": "CannonFodder", "count": 1}, {"name": "Cap N Lux", "count": 1}, {"name": "Captain Crypto", "count": 1}, {"name": "Cpt Segend Luck", "count": 1}, {"name": "Cpt. Man-o-War", "count": 1}, {"name": "Cpt.Edward Low", "count": 1}, {"name": "Edward Teach", "count": 1}, {"name": "Flying Dutchman", "count": 1}, {"name": "Gol D. Roger", "count": 2}, {"name": "Huang Bamei", "count": 1}, {"name": "Jack Sparrow", "count": 1}, {"name": "JTDeadEye", "count": 2}, {"name": "Maccus", "count": 1}, {"name": "Neel", "count": 1}, {"name": "Pintel&Ragetti", "count": 2}, {"name": "Ridiculous", "count": 1}, {"name": "RUM & RUIN", "count": 1}, {"name": "RumRumRum", "count": 2}, {"name": "Sir Bonnet", "count": 1}, {"name": "Turtle Bay", "count": 1}, {"name": "WORST DEFF ARRR", "count": 1}];
+  var nameIn=document.getElementById('f-name'), dateSel=document.getElementById('f-date'), sug=document.getElementById('sug');
   var cards=Array.prototype.slice.call(document.querySelectorAll('.card'));
   var count=document.getElementById('count'), empty=document.getElementById('empty');
+  var exact=null, active=-1, shown=[];
+  function norm(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+  cards.forEach(function(c){c._n=norm(c.getAttribute('data-name'));});
+  NAMES.forEach(function(e){e.n=norm(e.name);});
   function apply(){
-    var n=nameSel.value, d=dateSel.value, shown=0;
+    var q=norm(nameIn.value.replace(/^\s+/,'')), d=dateSel.value, n=0;
     cards.forEach(function(c){
-      var ok=(!n||c.getAttribute('data-name')===n)&&(!d||c.getAttribute('data-date')===d);
-      c.hidden=!ok; if(ok) shown++;
+      var okName = exact!==null ? c.getAttribute('data-name')===exact : (!q || c._n.indexOf(q)===0);
+      var ok = okName && (!d || c.getAttribute('data-date')===d);
+      c.hidden=!ok; if(ok) n++;
     });
-    count.textContent=shown+' / '+cards.length+' report'+(cards.length>1?'s':'');
-    empty.style.display=shown?'none':'block';
+    count.textContent=n+' / '+cards.length+' report'+(cards.length>1?'s':'');
+    empty.style.display=n?'none':'block';
   }
-  nameSel.addEventListener('change',apply);
+  function closeSug(){sug.hidden=true;nameIn.setAttribute('aria-expanded','false');active=-1;}
+  function setActive(i){
+    var li=sug.children; if(!li.length) return;
+    active=(i+li.length)%li.length;
+    Array.prototype.forEach.call(li,function(e,k){e.classList.toggle('on',k===active);});
+    li[active].scrollIntoView({block:'nearest'});
+  }
+  function pick(name){nameIn.value=name;exact=name;closeSug();apply();}
+  function openSug(){
+    var q=norm(nameIn.value.replace(/^\s+/,''));
+    if(!q||exact!==null){closeSug();return;}
+    shown=NAMES.filter(function(e){return e.n.indexOf(q)===0;});
+    if(!shown.length){closeSug();return;}
+    sug.innerHTML='';
+    shown.forEach(function(e){
+      var li=document.createElement('li'); li.setAttribute('role','option');
+      var a=document.createElement('span'); a.textContent=e.name;
+      var b=document.createElement('small'); b.textContent=e.count+(e.count>1?' reports':' report');
+      li.appendChild(a); li.appendChild(b);
+      li.addEventListener('mousedown',function(ev){ev.preventDefault();pick(e.name);});
+      sug.appendChild(li);
+    });
+    sug.hidden=false; nameIn.setAttribute('aria-expanded','true'); active=-1;
+  }
+  nameIn.addEventListener('input',function(){exact=null;apply();openSug();});
+  nameIn.addEventListener('focus',openSug);
+  nameIn.addEventListener('blur',closeSug);
+  nameIn.addEventListener('keydown',function(ev){
+    if(ev.key==='ArrowDown'){ev.preventDefault(); if(sug.hidden) openSug(); setActive(active+1);}
+    else if(ev.key==='ArrowUp'){ev.preventDefault(); setActive(active-1);}
+    else if(ev.key==='Enter'){ if(!sug.hidden&&active>=0){ev.preventDefault();pick(shown[active].name);} else closeSug(); }
+    else if(ev.key==='Escape'){closeSug();}
+  });
   dateSel.addEventListener('change',apply);
-  document.getElementById('reset').addEventListener('click',function(){nameSel.value='';dateSel.value='';apply();});
+  document.getElementById('reset').addEventListener('click',function(){nameIn.value='';exact=null;dateSel.value='';closeSug();apply();});
   apply();
 })();
 </script>
