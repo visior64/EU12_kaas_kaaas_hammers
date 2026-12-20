@@ -2,59 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kaas - Kaaas hammers</title>
 <meta name="claude:search" content="Compilation of Travian Legends battle reports for the alliances Kaas and Kaaas on server ts12 (Legends eu 12). All report cards are shown together; filter them by player name or by report date with the drop-down lists. Each card shows the player, village (linked to the in-game map), surviving army badge and date.">
-<style>
-  :root{--bg:#0f1115;--panel:#171a21;--line:#262b36;--txt:#e7ebf2;--mut:#9aa4b2;--kaas:#d97706;--kaaas:#8b5cf6;--def:#34d399;}
-  *{box-sizing:border-box}
-  html{height:100%}
-  body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--txt);font:15px/1.45 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-  header.top{flex:none;padding:14px 7.5% 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141821,#0f1115)}
-  header.top h1{margin:0 0 6px;font-size:22px}
-  .info{width:85%;margin:0 auto;padding:16px 16px 0}
-  .info p{margin:3px 0;color:var(--mut);font-size:13px}
-  .wrap{width:85%;margin:0 auto;padding:0 16px 40px}
-  .filters{flex:none;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 10px;padding:12px calc(7.5% + 7px) 12px 7.5%;background:#1e3a5f;border-bottom:2px solid #2f5a8f;box-shadow:0 4px 14px rgba(0,0,0,.45);position:relative;z-index:2}
-  #cards{flex:1 1 auto;min-height:0;margin-top:2em;overflow-y:auto;overscroll-behavior:contain}
-  .f{display:flex;flex-direction:column;gap:4px;flex:1 1 200px;min-width:160px}
-  .f label{font-size:12px;color:#bcd3ee;padding-left:5px}
-  .f input{width:100%;padding:9px 10px;font-size:15px;color:var(--txt);background:var(--panel);border:1px solid var(--line);border-radius:8px}
-  .f input:focus{outline:2px solid #38bdf8;outline-offset:1px}
-  .ac{position:relative}
-  #sug{position:absolute;top:100%;left:0;right:0;z-index:20;margin:4px 0 0;padding:4px;list-style:none;background:var(--panel);border:1px solid #2f5a8f;border-radius:8px;max-height:260px;overflow-y:auto;box-shadow:0 8px 24px rgba(0,0,0,.55)}
-  #sug[hidden]{display:none}
-  #sug li{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:6px;cursor:pointer}
-  #sug li small{color:var(--mut)}
-  #sug li.on,#sug li:hover{background:#26324a}
-  .f select{width:100%;padding:9px 10px;font-size:15px;color:var(--txt);background:var(--panel);border:1px solid var(--line);border-radius:8px}
-  .f select:focus{outline:2px solid #38bdf8;outline-offset:1px}
-  .f input,.f select,#reset{height:40px;box-sizing:border-box;line-height:20px;margin:0}
-  #reset{padding:9px 14px;font-size:14px;color:var(--txt);background:var(--panel);border:1px solid var(--line);border-radius:8px;cursor:pointer}
-  #reset:hover{border-color:#4b5563}
-  #count{width:100%;color:#bcd3ee;font-size:12.5px;padding-left:7px}
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
-  @media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{width:94%;padding:8px 12px 50px}.filters{padding:10px 3%}header.top{padding:14px 3% 12px}.f{flex:1 1 40%;min-width:0}.info{width:94%;padding:12px 12px 0}}
-  .card{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-  .card[hidden]{display:none}
-  .cap{padding:11px 13px 10px;border-bottom:1px solid var(--line)}
-  .line1{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
-  .pill{font-size:11px;font-weight:600;color:#0b0d11;padding:1px 8px;border-radius:999px}
-  .pill.kaas{background:var(--kaas)} .pill.kaaas{background:var(--kaaas)}
-  .line2{color:var(--mut);font-size:12.5px;margin-top:3px}
-  .line2 span.vil{color:#cbd5e1}
-  .line2 a.vil{color:#7dd3fc;text-decoration:none;border-bottom:1px dotted #4b6b7d}
-  .line2 a.vil:hover{color:#bae6fd}
-  .line3{display:flex;align-items:center;gap:8px;margin-top:7px}
-  .badge{font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px}
-  .badge.atk{background:#2a1206;color:#fbbf24;border:1px solid #6b3d12}
-  .badge.def{background:#06281f;color:var(--def);border:1px solid #14543f}
-  .badge.hos{background:#2a0c1a;color:#f472b6;border:1px solid #7a2350}
-  .date{color:var(--mut);font-size:12px}
-  .card img{width:100%;display:block;background:#fff}
-  #empty{display:none;text-align:center;color:var(--mut);padding:40px 0}
-  footer{color:var(--mut);font-size:12px;text-align:center;padding:24px;border-top:1px solid var(--line)}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
@@ -65,7 +16,7 @@
       <input id="f-name" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a player name…" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list">
       <ul id="sug" role="listbox" hidden></ul></div>
     <div class="f"><label for="f-date">Report date</label>
-      <select id="f-date"><option value="">All dates</option><option value="16.12.2026">16.12.2026</option><option value="13.12.2026">13.12.2026</option><option value="11.12.2026">11.12.2026</option><option value="07.12.2026">07.12.2026</option><option value="05.12.2026">05.12.2026</option><option value="25.11.2026">25.11.2026</option><option value="23.11.2026">23.11.2026</option><option value="22.11.2026">22.11.2026</option><option value="21.11.2026">21.11.2026</option><option value="13.11.2026">13.11.2026</option><option value="09.11.2026">09.11.2026</option></select></div>
+      <select id="f-date"><option value="">All dates</option><option value="20.12.2026">20.12.2026</option><option value="19.12.2026">19.12.2026</option><option value="17.12.2026">17.12.2026</option><option value="16.12.2026">16.12.2026</option><option value="13.12.2026">13.12.2026</option><option value="07.12.2026">07.12.2026</option><option value="05.12.2026">05.12.2026</option><option value="25.11.2026">25.11.2026</option><option value="23.11.2026">23.11.2026</option><option value="22.11.2026">22.11.2026</option><option value="21.11.2026">21.11.2026</option><option value="13.11.2026">13.11.2026</option><option value="09.11.2026">09.11.2026</option></select></div>
     <button id="reset" type="button">Reset</button>
     <div id="count" aria-live="polite"></div>
 </div>
@@ -76,11 +27,86 @@
 </div>
 <div class="wrap">
   <div class="grid">
-<figure class="card" data-name="BootyBandit" data-date="16.12.2026">
+<figure class="card" data-name="BootyBandit" data-date="20.12.2026">
+  <div class="cap"><div class="line1"><span>BootyBandit</span><span class="pill kaas">Kaas</span></div>
+    <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=65261" target="_blank" rel="noopener">09.Rum With It</a></div>
+    <div class="line3"><span class="badge atk" title="Attack">⚔ 10 750</span><span class="date">20.12.2026</span></div></div>
+  <img loading="lazy" src="images/niqf53xmdc.png" alt="Attack report BootyBandit"></figure>
+<figure class="card" data-name="BootyBandit" data-date="20.12.2026">
   <div class="cap"><div class="line1"><span>BootyBandit</span><span class="pill kaas">Kaas</span></div>
     <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=54841" target="_blank" rel="noopener">10.Buoy Oh Buoy</a></div>
-    <div class="line3"><span class="badge atk" title="Attack">⚔ 9 500</span><span class="date">16.12.2026</span></div></div>
-  <img loading="lazy" src="images/4bt0jtbrlb.png" alt="Attack report BootyBandit"></figure>
+    <div class="line3"><span class="badge atk" title="Attack">⚔ 9 968</span><span class="badge hos" title="Hospital regeneration">✚ 12</span><span class="date">20.12.2026</span></div></div>
+  <img loading="lazy" src="images/owozgq5q4v.png" alt="Attack report BootyBandit"></figure>
+<figure class="card" data-name="Brasiliano77" data-date="20.12.2026">
+  <div class="cap"><div class="line1"><span>Brasiliano77</span><span class="pill kaas">Kaas</span></div>
+    <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=61995" target="_blank" rel="noopener">•• Falconia ••</a></div>
+    <div class="line3"><span class="badge atk" title="Attack">⚔ 1 162</span><span class="badge hos" title="Hospital regeneration">✚ 215</span><span class="date">20.12.2026</span></div></div>
+  <img loading="lazy" src="images/vnb24rhben.png" alt="Attack report Brasiliano77"></figure>
+<figure class="card" data-name="Cpt Segend Luck" data-date="20.12.2026">
+  <div class="cap"><div class="line1"><span>Cpt Segend Luck</span><span class="pill kaaas">Kaaas</span></div>
+    <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=37617" target="_blank" rel="noopener">14 Jeffliver Tree</a></div>
+    <div class="line3"><span class="badge atk" title="Attack">⚔ 4 010</span><span class="date">20.12.2026</span></div></div>
+  <img loading="lazy" src="images/3m8rqtpnqc.png" alt="Attack report Cpt Segend Luck"></figure>
+<figure class="card" data-name="Davy Jones" data-date="20.12.2026">
+  <div class="cap"><div class="line1"><span>Davy Jones</span><span class="pill kaas">Kaas</span></div>
+    <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=82434" target="_blank" rel="noopener">V6</a></div>
+    <div class="line3"><span class="badge atk" title="Attack">⚔ 6 662</span><span class="badge hos" title="Hospital regeneration">✚ 6</span><span class="date">20.12.2026</span></div></div>
+  <img loading="lazy" src="images/o3dhshtkfa.png" alt="Attack report Davy Jones"></figure>
+<figure class="card" data-name="EditedCS_226" data-date="20.12.2026">
+  <div class="cap"><div class="line1"><span>EditedCS_226</span><span class="pill kaaas">Kaaas</span></div>
+    <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=81798" target="_blank" rel="noopener">Translator Day</a></div>
+    <div class="line3"><span class="badge atk" title="Attack">⚔ 2 000</span><span class="date">20.12.2026</span></div></div>
+  <img loading="lazy" src="images/acihru4mss.png" alt="Attack report EditedCS_226"></figure>
+<figure class="card" data-name="EditedCS_226" data-date="20.12.2026">
+  <div class="cap"><div class="line1"><span>EditedCS_226</span><span class="pill kaaas">Kaaas</span></div>
+    <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=77678" target="_blank" rel="noopener">Elsa</a></div>
+    <div class="line3"><span class="badge atk" title="Attack">⚔ 14 205</span><span class="badge hos" title="Hospital regeneration">✚ 117</span><span class="date">20.12.2026</span></div></div>
+  <img loading="lazy" src="images/j3jqwif35o.png" alt="Attack report EditedCS_226"></figure>
+<figure class="card" data-name="Edward Teach" data-date="20.12.2026">
+  <div class="cap"><div class="line1"><span>Edward Teach</span><span class="pill kaaas">Kaaas</span></div>
+    <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=22375" target="_blank" rel="noopener">04 .Ocracoke</a></div>
+    <div class="line3"><span class="badge atk" title="Attack">⚔ 37 809</span><span class="badge hos" title="Hospital regeneration">✚ 76</span><span class="date">20.12.2026</span></div></div>
+  <img loading="lazy" src="images/rfcgflscei.png" alt="Attack report Edward Teach"></figure>
+<figure class="card" data-name="Flying Dutchman" data-date="20.12.2026">
+  <div class="cap"><div class="line1"><span>Flying Dutchman</span><span class="pill kaas">Kaas</span></div>
+    <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=43550" target="_blank" rel="noopener">B02 Terror of 7 Seas</a></div>
+    <div class="line3"><span class="badge atk" title="Attack">⚔ 49 951</span><span class="badge hos" title="Hospital regeneration">✚ 19</span><span class="date">20.12.2026</span></div></div>
+  <img loading="lazy" src="images/8yuv5pmypn.png" alt="Attack report Flying Dutchman"></figure>
+<figure class="card" data-name="Jack Sparrow" data-date="20.12.2026">
+  <div class="cap"><div class="line1"><span>Jack Sparrow</span><span class="pill kaas">Kaas</span></div>
+    <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=38745" target="_blank" rel="noopener">09 Savol slave</a></div>
+    <div class="line3"><span class="badge atk" title="Attack">⚔ 12 192</span><span class="badge hos" title="Hospital regeneration">✚ 2</span><span class="date">20.12.2026</span></div></div>
+  <img loading="lazy" src="images/csynq479dw.png" alt="Attack report Jack Sparrow"></figure>
+<figure class="card" data-name="Jan" data-date="20.12.2026">
+  <div class="cap"><div class="line1"><span>Jan</span><span class="pill kaaas">Kaaas</span></div>
+    <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=72492" target="_blank" rel="noopener">KAAAS</a></div>
+    <div class="line3"><span class="badge atk" title="Attack">⚔ 15 600</span><span class="date">20.12.2026</span></div></div>
+  <img loading="lazy" src="images/tpecvulugi.png" alt="Attack report Jan"></figure>
+<figure class="card" data-name="Neel" data-date="20.12.2026">
+  <div class="cap"><div class="line1"><span>Neel</span><span class="pill kaas">Kaas</span></div>
+    <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=44786" target="_blank" rel="noopener">09 Deathbringers</a></div>
+    <div class="line3"><span class="badge atk" title="Attack">⚔ 2 395</span><span class="badge hos" title="Hospital regeneration">✚ 42</span><span class="date">20.12.2026</span></div></div>
+  <img loading="lazy" src="images/sb1czlyj5m.png" alt="Attack report Neel"></figure>
+<figure class="card" data-name="Neel" data-date="20.12.2026">
+  <div class="cap"><div class="line1"><span>Neel</span><span class="pill kaas">Kaas</span></div>
+    <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=44786" target="_blank" rel="noopener">09 Deathbringers</a></div>
+    <div class="line3"><span class="badge atk" title="Attack">⚔ 92 977</span><span class="badge hos" title="Hospital regeneration">✚ 209</span><span class="date">20.12.2026</span></div></div>
+  <img loading="lazy" src="images/cnqnq8cvve.png" alt="Attack report Neel"></figure>
+<figure class="card" data-name="RUM &amp; RUIN" data-date="20.12.2026">
+  <div class="cap"><div class="line1"><span>RUM &amp; RUIN</span><span class="pill kaas">Kaas</span></div>
+    <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=44731" target="_blank" rel="noopener">05 Port Royale</a></div>
+    <div class="line3"><span class="badge atk" title="Attack">⚔ 69 971</span><span class="badge hos" title="Hospital regeneration">✚ 14</span><span class="date">20.12.2026</span></div></div>
+  <img loading="lazy" src="images/sawtavevzp.png" alt="Attack report RUM &amp; RUIN"></figure>
+<figure class="card" data-name="Gol D. Roger" data-date="19.12.2026">
+  <div class="cap"><div class="line1"><span>Gol D. Roger</span><span class="pill kaas">Kaas</span></div>
+    <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=76814" target="_blank" rel="noopener">14 Bankuro*</a></div>
+    <div class="line3"><span class="badge atk" title="Attack">⚔ 6 550</span><span class="date">19.12.2026</span></div></div>
+  <img loading="lazy" src="images/jwcqbyxkox.png" alt="Attack report Gol D. Roger"></figure>
+<figure class="card" data-name="Scheurbuikdans" data-date="17.12.2026">
+  <div class="cap"><div class="line1"><span>Scheurbuikdans</span><span class="pill kaas">Kaas</span></div>
+    <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=84032" target="_blank" rel="noopener">05. Lemon</a></div>
+    <div class="line3"><span class="badge atk" title="Attack">⚔ 0</span><span class="badge hos" title="Hospital regeneration">✚ 7 476</span><span class="date">17.12.2026</span></div></div>
+  <img loading="lazy" src="images/8orvadvoiu.png" alt="Attack report Scheurbuikdans"></figure>
 <figure class="card" data-name="BullyOfTheSeas" data-date="16.12.2026">
   <div class="cap"><div class="line1"><span>BullyOfTheSeas</span><span class="pill kaaas">Kaaas</span></div>
     <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=52495" target="_blank" rel="noopener">07.Gaul</a></div>
@@ -126,26 +152,6 @@
     <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=36864" target="_blank" rel="noopener">03. Kraken’s Harbor</a></div>
     <div class="line3"><span class="badge atk" title="Attack">⚔ 0</span><span class="badge hos" title="Hospital regeneration">✚ 22 400</span><span class="date">16.12.2026</span></div></div>
   <img loading="lazy" src="images/nd6857oimq.png" alt="Attack report Cpt.Edward Low"></figure>
-<figure class="card" data-name="Davy Jones" data-date="16.12.2026">
-  <div class="cap"><div class="line1"><span>Davy Jones</span><span class="pill kaas">Kaas</span></div>
-    <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=82434" target="_blank" rel="noopener">V6</a></div>
-    <div class="line3"><span class="badge atk" title="Attack">⚔ 3 489</span><span class="date">16.12.2026</span></div></div>
-  <img loading="lazy" src="images/hvawmzktjp.png" alt="Attack report Davy Jones"></figure>
-<figure class="card" data-name="Edward Teach" data-date="16.12.2026">
-  <div class="cap"><div class="line1"><span>Edward Teach</span><span class="pill kaaas">Kaaas</span></div>
-    <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=22375" target="_blank" rel="noopener">04 .Ocracoke</a></div>
-    <div class="line3"><span class="badge atk" title="Attack">⚔ 32 187</span><span class="date">16.12.2026</span></div></div>
-  <img loading="lazy" src="images/cs4givtzap.png" alt="Attack report Edward Teach"></figure>
-<figure class="card" data-name="Flying Dutchman" data-date="16.12.2026">
-  <div class="cap"><div class="line1"><span>Flying Dutchman</span><span class="pill kaas">Kaas</span></div>
-    <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=43550" target="_blank" rel="noopener">B02 Terror of 7 Seas</a></div>
-    <div class="line3"><span class="badge atk" title="Attack">⚔ 33 461</span><span class="badge hos" title="Hospital regeneration">✚ 2 255</span><span class="date">16.12.2026</span></div></div>
-  <img loading="lazy" src="images/a6px27imeh.png" alt="Attack report Flying Dutchman"></figure>
-<figure class="card" data-name="Jack Sparrow" data-date="16.12.2026">
-  <div class="cap"><div class="line1"><span>Jack Sparrow</span><span class="pill kaas">Kaas</span></div>
-    <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=38745" target="_blank" rel="noopener">09 Savol slave</a></div>
-    <div class="line3"><span class="badge atk" title="Attack">⚔ 11 358</span><span class="date">16.12.2026</span></div></div>
-  <img loading="lazy" src="images/z6fjzpexwt.png" alt="Attack report Jack Sparrow"></figure>
 <figure class="card" data-name="Jannos" data-date="16.12.2026">
   <div class="cap"><div class="line1"><span>Jannos</span><span class="pill kaas">Kaas</span></div>
     <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=79638" target="_blank" rel="noopener">Leipzig</a></div>
@@ -166,11 +172,6 @@
     <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=86033" target="_blank" rel="noopener">02 Cpt. Barbossa</a></div>
     <div class="line3"><span class="badge atk" title="Attack">⚔ 0</span><span class="badge hos" title="Hospital regeneration">✚ 694</span><span class="date">16.12.2026</span></div></div>
   <img loading="lazy" src="images/2f1rb84gvw.png" alt="Attack report Mr. Gibbs"></figure>
-<figure class="card" data-name="Neel" data-date="16.12.2026">
-  <div class="cap"><div class="line1"><span>Neel</span><span class="pill kaas">Kaas</span></div>
-    <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=44786" target="_blank" rel="noopener">09 Deathbringers</a></div>
-    <div class="line3"><span class="badge atk" title="Attack">⚔ 88 257</span><span class="badge hos" title="Hospital regeneration">✚ 2 297</span><span class="date">16.12.2026</span></div></div>
-  <img loading="lazy" src="images/nozat9cuck.png" alt="Attack report Neel"></figure>
 <figure class="card" data-name="Pintel&amp;Ragetti" data-date="16.12.2026">
   <div class="cap"><div class="line1"><span>Pintel&amp;Ragetti</span><span class="pill kaaas">Kaaas</span></div>
     <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=1852" target="_blank" rel="noopener">Prokletí černé Perly</a></div>
@@ -186,11 +187,6 @@
     <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=61603" target="_blank" rel="noopener">04 Rum of Thrones</a></div>
     <div class="line3"><span class="badge atk" title="Attack">⚔ 0</span><span class="badge hos" title="Hospital regeneration">✚ 32 278</span><span class="date">16.12.2026</span></div></div>
   <img loading="lazy" src="images/m7fntoxve5.png" alt="Attack report RumRumRum"></figure>
-<figure class="card" data-name="Scheurbuikdans" data-date="16.12.2026">
-  <div class="cap"><div class="line1"><span>Scheurbuikdans</span><span class="pill kaas">Kaas</span></div>
-    <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=84032" target="_blank" rel="noopener">05. Lemon</a></div>
-    <div class="line3"><span class="badge atk" title="Attack">⚔ 17 109</span><span class="badge hos" title="Hospital regeneration">✚ 1 076</span><span class="date">16.12.2026</span></div></div>
-  <img loading="lazy" src="images/fwlcmvrjt7.png" alt="Attack report Scheurbuikdans"></figure>
 <figure class="card" data-name="Torak" data-date="16.12.2026">
   <div class="cap"><div class="line1"><span>Torak</span><span class="pill kaas">Kaas</span></div>
     <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=28359" target="_blank" rel="noopener">02</a></div>
@@ -201,11 +197,6 @@
     <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=46328" target="_blank" rel="noopener">05 Pinghu</a></div>
     <div class="line3"><span class="badge atk" title="Attack">⚔ 20 461</span><span class="date">13.12.2026</span></div></div>
   <img loading="lazy" src="images/npxhclyohv.png" alt="Attack report Huang Bamei"></figure>
-<figure class="card" data-name="RUM &amp; RUIN" data-date="11.12.2026">
-  <div class="cap"><div class="line1"><span>RUM &amp; RUIN</span><span class="pill kaas">Kaas</span></div>
-    <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=44731" target="_blank" rel="noopener">05 Port Royale</a></div>
-    <div class="line3"><span class="badge atk" title="Attack">⚔ 49 489</span><span class="badge hos" title="Hospital regeneration">✚ 3</span><span class="date">11.12.2026</span></div></div>
-  <img loading="lazy" src="images/nmsg92bhbs.png" alt="Attack report RUM &amp; RUIN"></figure>
 <figure class="card" data-name="BlueBlack Jack" data-date="07.12.2026">
   <div class="cap"><div class="line1"><span>BlueBlack Jack</span><span class="pill kaas">Kaas</span></div>
     <div class="line2"><a class="vil" href="https://ts12.x1.europe.travian.com/karte.php?d=39509" target="_blank" rel="noopener">Mechele</a></div>
@@ -288,7 +279,7 @@
 </div>
 <script>
 (function(){
-  var NAMES=[{"name": "Aesir", "count": 1}, {"name": "BlueBlack Jack", "count": 1}, {"name": "BootyBandit", "count": 1}, {"name": "BullyOfTheSeas", "count": 2}, {"name": "Calico Jack", "count": 1}, {"name": "CannonFodder", "count": 2}, {"name": "Cap N Lux", "count": 1}, {"name": "Capt. Hook", "count": 1}, {"name": "Captain Crypto", "count": 1}, {"name": "Cpt Segend Luck", "count": 2}, {"name": "Cpt. Man-o-War", "count": 1}, {"name": "Cpt.Edward Low", "count": 1}, {"name": "Davy Jones", "count": 1}, {"name": "Edward Teach", "count": 1}, {"name": "Flying Dutchman", "count": 1}, {"name": "Gol D. Roger", "count": 2}, {"name": "Huang Bamei", "count": 1}, {"name": "Jack Sparrow", "count": 2}, {"name": "Jannos", "count": 1}, {"name": "JTDeadEye", "count": 2}, {"name": "Maccus", "count": 1}, {"name": "Mr. Gibbs", "count": 2}, {"name": "Neel", "count": 1}, {"name": "Pintel&Ragetti", "count": 2}, {"name": "Ridiculous", "count": 1}, {"name": "RUM & RUIN", "count": 1}, {"name": "RumRumRum", "count": 2}, {"name": "Scheurbuikdans", "count": 1}, {"name": "Sir Bonnet", "count": 1}, {"name": "Torak", "count": 1}, {"name": "Turtle Bay", "count": 1}, {"name": "WORST DEFF ARRR", "count": 1}];
+  var NAMES=[{"name": "Aesir", "count": 1}, {"name": "BlueBlack Jack", "count": 1}, {"name": "BootyBandit", "count": 2}, {"name": "Brasiliano77", "count": 1}, {"name": "BullyOfTheSeas", "count": 2}, {"name": "Calico Jack", "count": 1}, {"name": "CannonFodder", "count": 2}, {"name": "Cap N Lux", "count": 1}, {"name": "Capt. Hook", "count": 1}, {"name": "Captain Crypto", "count": 1}, {"name": "Cpt Segend Luck", "count": 3}, {"name": "Cpt. Man-o-War", "count": 1}, {"name": "Cpt.Edward Low", "count": 1}, {"name": "Davy Jones", "count": 1}, {"name": "EditedCS_226", "count": 2}, {"name": "Edward Teach", "count": 1}, {"name": "Flying Dutchman", "count": 1}, {"name": "Gol D. Roger", "count": 3}, {"name": "Huang Bamei", "count": 1}, {"name": "Jack Sparrow", "count": 2}, {"name": "Jan", "count": 1}, {"name": "Jannos", "count": 1}, {"name": "JTDeadEye", "count": 2}, {"name": "Maccus", "count": 1}, {"name": "Mr. Gibbs", "count": 2}, {"name": "Neel", "count": 2}, {"name": "Pintel&Ragetti", "count": 2}, {"name": "Ridiculous", "count": 1}, {"name": "RUM & RUIN", "count": 1}, {"name": "RumRumRum", "count": 2}, {"name": "Scheurbuikdans", "count": 1}, {"name": "Sir Bonnet", "count": 1}, {"name": "Torak", "count": 1}, {"name": "Turtle Bay", "count": 1}, {"name": "WORST DEFF ARRR", "count": 1}];
   var nameIn=document.getElementById('f-name'), dateSel=document.getElementById('f-date'), sug=document.getElementById('sug');
   var cards=Array.prototype.slice.call(document.querySelectorAll('.card'));
   var count=document.getElementById('count'), empty=document.getElementById('empty');
